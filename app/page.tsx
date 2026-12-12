@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import type { Analysis } from "../lib/scoring";
+import Roadmap from "./Roadmap";
 
 const MAX_CHARS = 30000;
 const STORAGE_KEY = "shortlist-draft-v1";
@@ -416,6 +417,7 @@ export default function Home() {
               </div>
             </div>
 
+            <Roadmap missing={result.skills.missing} />
             {result.keywords.missing.length > 0 && (
               <div className="card">
                 <h3>Words the job repeats that your resume does not use</h3>

@@ -717,3 +717,105 @@ textarea:focus {
     transition: none !important;
   }
 }
+
+/* Upskilling roadmap */
+.road-intro {
+  margin: -4px 0 16px;
+  font-size: 15px;
+}
+
+.road-intro strong {
+  color: var(--ink);
+}
+
+.road-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.road-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.road-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.road-num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--good-bg);
+  color: var(--good);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.road-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.road-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.road-skill {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.road-time {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--fair-bg);
+  color: var(--fair);
+  white-space: nowrap;
+}
+
+.road-project {
+  margin: 6px 0 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.road-label {
+  color: var(--muted);
+}
+
+.road-link {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.road-link:hover {
+  color: var(--brand-hover);
+}
+
+.road-more {
+  margin-top: 16px;
+}
