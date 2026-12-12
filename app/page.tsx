@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import type { Analysis } from "../lib/scoring";
 import Roadmap from "./Roadmap";
+import FileUpload from "./FileUpload";
 
 const MAX_CHARS = 30000;
 const STORAGE_KEY = "shortlist-draft-v1";
@@ -269,6 +270,7 @@ export default function Home() {
                 placeholder="Paste your resume text here..."
                 spellCheck={false}
               />
+              <FileUpload what="resume" onText={setResume} />
             </div>
             <div className="field">
               <div className="field-head">
@@ -285,6 +287,7 @@ export default function Home() {
                 placeholder="Paste the job description here..."
                 spellCheck={false}
               />
+              <FileUpload what="job description" onText={setJd} />
             </div>
           </div>
 
