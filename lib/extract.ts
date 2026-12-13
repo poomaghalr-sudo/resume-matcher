@@ -147,7 +147,7 @@ export async function extractFromFile(
   if (text.length < 20) {
     throw new ExtractError(
       kind === "pdf"
-        ? "No text found in this PDF. It may be a scanned picture, so paste the text instead."
+        ? "No text found in this PDF. It may be a scan. Take a screenshot of it and upload that as a picture, or paste the text."
         : "No readable text found in this file.",
       422
     );
