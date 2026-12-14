@@ -5,6 +5,8 @@ import type { FormEvent, KeyboardEvent } from "react";
 import type { Analysis } from "../lib/scoring";
 import Roadmap from "./Roadmap";
 import FileUpload from "./FileUpload";
+import History from "./History";
+import { getClientId } from "../lib/clientId";
 
 const MAX_CHARS = 30000;
 const STORAGE_KEY = "shortlist-draft-v1";
@@ -174,7 +176,7 @@ export default function Home() {
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+       headers: { "Content-Type": "application/json", "x-client-id": getClientId() },
         body: JSON.stringify({ resume, jd }),
       });
       let data: unknown = null;
@@ -468,6 +470,7 @@ export default function Home() {
             </div>
           </section>
         )}
+        <History trigger={result} />
       </main>
 
       <footer className="foot">

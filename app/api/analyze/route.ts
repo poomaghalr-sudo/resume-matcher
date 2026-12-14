@@ -1,4 +1,7 @@
 import { analyze } from "../../../lib/scoring";
+import type { Analysis } from "../../../lib/scoring";
+import { getSql } from "../../../lib/db";
+import { recordScan } from "../../../lib/history";
 
 const MAX_BODY_CHARS = 100_000;
 
@@ -29,9 +32,15 @@ export async function POST(request: Request) {
     return fail("Both 'resume' and 'jd' must be text.", 400);
   }
 
+  let analysis: Analysis;
   try {
-    return Response.json(analyze(resume, jd), { status: 200 });
+    analysis = analyze(resume, jd);
   } catch (err) {
     return fail(err instanceof Error ? err.message : "Something went wrong.", 400);
   }
+
+  // Save a short summary to the database. This never stops the result from being returned.
+  await recordScan(request.headers.get("x-client-id"), jd, analysis, await getSql());
+
+  return Response.json(analysis, { status: 200 });
 }
